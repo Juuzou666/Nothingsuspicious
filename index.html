@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Bloody Valentine</title>
+
+<style>
+  body {
+    background: #0b0b0b;
+    color: white;
+    font-family: Georgia, serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    text-align: center;
+  }
+
+  .container {
+    width: 420px;
+  }
+
+  img, video {
+    width: 100%;
+    max-width: 280px;
+    margin-bottom: 20px;
+  }
+
+  video {
+    max-width: 420px;
+  }
+
+  h1 {
+    margin-bottom: 30px;
+    letter-spacing: 2px;
+  }
+
+  .buttons {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+  }
+
+  button {
+    padding: 15px 30px;
+    font-size: 20px;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    white-space: nowrap;
+  }
+
+  #yes {
+    background: crimson;
+    color: white;
+  }
+
+  #no {
+    background: #333;
+    color: white;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="container" id="container">
+  <div id="media">
+    <img src="https://i.pinimg.com/originals/f6/02/a5/f602a57d3dd90d5cefbca6b679f2ce54.gif">
+  </div>
+
+  <h1 id="question">WILL YOU BE MY BLOODY VALENTINE?</h1>
+
+  <div class="buttons" id="buttons">
+    <button id="yes">Si</button>
+    <button id="no">no</button>
+  </div>
+</div>
+
+<script>
+  const yes = document.getElementById("yes");
+  const no = document.getElementById("no");
+  const media = document.getElementById("media");
+  const question = document.getElementById("question");
+  const buttons = document.getElementById("buttons");
+  const container = document.getElementById("container");
+
+  let stage = 0;
+
+  const noTexts = [
+    "what the freak don't be a lesbo",
+    "I exorcise the evil spirit possessing my wife now pleaseeee",
+    "pleaseeee mi princesa linda asombrosa comestible embrujadora"
+  ];
+
+  no.addEventListener("click", () => {
+    stage++;
+
+    yes.style.transform = `scale(${1 + stage * 0.5})`;
+    no.style.transform = `scale(${Math.max(0.4, 1 - stage * 0.25)})`;
+
+    if (stage <= 3) {
+      no.textContent = noTexts[stage - 1];
+    }
+
+    if (stage >= 4) {
+      no.style.display = "none";
+      buttons.style.justifyContent = "center";
+      yes.style.transform = "scale(2.5)";
+      yes.style.width = "100%";
+      yes.style.height = "90px";
+      yes.textContent = "SIIIIIII te meow you";
+    }
+  });
+
+  yes.addEventListener("click", () => {
+    // remove everything
+    question.remove();
+    buttons.remove();
+    media.innerHTML = "";
+
+    // add video
+    const video = document.createElement("video");
+    video.src = "video.mp4"; // must be in same folder
+    video.autoplay = true;
+    video.controls = true;
+    video.style.width = "100%";
+    video.style.maxWidth = "600px";
+
+    media.appendChild(video);
+  });
+</script>
+
+</body>
+</html>
